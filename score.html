@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Result</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Center container */
+        .score-container {
+            max-width: 500px;
+            margin: 100px auto;
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+        }
+
+        .score-text {
+            font-size: 3rem;
+            color: #f48fb1; /* peach-pink */
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .advice-text {
+            font-size: 1.3rem;
+            color: #333;
+        }
+    </style>
+</head>
+<body class="quiz-page">
+
+<!-- FLOATING SHAPES -->
+<div class="floating circle" style="left:5%; animation-duration:5s;"></div>
+<div class="floating square" style="left:15%; animation-duration:6s;"></div>
+<div class="floating triangle" style="left:25%; animation-duration:4.5s;"></div>
+
+<div class="floating circle" style="left:40%; animation-duration:6.5s;"></div>
+<div class="floating square" style="left:55%; animation-duration:5.5s;"></div>
+<div class="floating triangle" style="left:70%; animation-duration:4s;"></div>
+
+<div class="floating circle" style="left:85%; animation-duration:6s;"></div>
+
+<!-- SCORE BOX -->
+<!-- SCORE BOX -->
+<div class="score-container">
+    <div class="score-label"><strong>Score</strong></div>  <!-- Word "Score" in bold -->
+    <div class="score-text" id="score">0 / 0</div>         <!-- Numeric score -->
+    <div class="advice-text" id="advice">Keep trying!</div>
+</div>
+
+
+<script>
+    // Get score from localStorage
+    const score = localStorage.getItem('quizScore');
+    const total = localStorage.getItem('quizTotal');
+
+    const scoreText = document.getElementById('score');
+    const adviceText = document.getElementById('advice');
+
+    if(score && total){
+        scoreText.textContent = `${score} / ${total}`;
+
+        // Provide advice based on score
+        const percent = (score / total) * 100;
+        if(percent === 100){
+            adviceText.textContent = "🌟 Excellent! You aced it!";
+        } else if(percent >= 70){
+            adviceText.textContent = "👍 Great job! Keep practicing to get perfect.";
+        } else if(percent >= 40){
+            adviceText.textContent = "🙂 Not bad, but you can improve.";
+        } else {
+            adviceText.textContent = "💪 Keep learning! Try again for a better score.";
+        }
+    } else {
+        scoreText.textContent = "0 / 0";
+        adviceText.textContent = "No quiz taken yet!";
+    }
+</script>
+
+</body>
+</html>
